@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Balaji Traders – India's Trusted Textile Trading Partner</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --navy: #071D49;
+            --navy-light: #0E2D6B;
+            --gold: #D4AF37;
+            --gold-light: #E8C84A;
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --bg-light: #F4F4F4;
+            --white: #FFFFFF;
+            --dark: #111111;
+            --text: #1E1E1E;
+            --text-muted: #555555;
+            --shadow: 0 8px 40px rgba(7, 29, 73, 0.10);
+            --shadow-hover: 0 16px 60px rgba(7, 29, 73, 0.18);
+            --radius: 16px;
+            --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* ===== Reset & Base ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.10);
+            padding: 4px 16px;
+            border-radius: 100px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .section-title .gold {
+            color: var(--gold);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            box-shadow: 0 4px 20px var(--gold-glow);
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px var(--gold-glow);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.30);
+        }
+        .btn-whatsapp:hover {
+            background: #1DA851;
+            transform: translateY(-2px);
+        }
+
+        /* ===== Navigation ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(7, 29, 73, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .logo .gold {
+            color: var(--gold);
+        }
+
+        .navbar .logo i {
+            font-size: 1.6rem;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.80);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .btn-nav {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 600;
+        }
+        .nav-links .btn-nav:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+        .nav-links .btn-nav::after {
+            display: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--white);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--navy);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80') center/cover no-repeat;
+            opacity: 0.25;
+            transform: scale(1.05);
+            filter: blur(2px);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(7, 29, 73, 0.88) 0%, rgba(7, 29, 73, 0.70) 100%);
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            padding: 120px 24px 80px;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 20px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.20);
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 .gold {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.80);
+            max-width: 560px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-buttons .btn {
+            padding: 16px 36px;
+            font-size: 1rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-stats .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stats .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-stats .stat-number .gold {
+            color: var(--gold);
+        }
+
+        .hero-stats .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.60);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* ===== Trust Bar ===== */
+        .trust-bar {
+            background: var(--white);
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(7, 29, 73, 0.06);
+        }
+
+        .trust-bar .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .trust-bar .trust-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .trust-logos {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .trust-logos span {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+            opacity: 0.50;
+            letter-spacing: -0.3px;
+            transition: var(--transition);
+        }
+
+        .trust-logos span:hover {
+            opacity: 0.85;
+        }
+
+        .trust-logos .brand-icon {
+            font-size: 1.6rem;
+            opacity: 0.35;
+            color: var(--navy);
+            transition: var(--transition);
+        }
+        .trust-logos .brand-icon:hover {
+            opacity: 0.70;
+        }
+
+        /* ===== Products ===== */
+        .products {
+            background: var(--bg-light);
+        }
+
+        .products-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .products-header .section-title {
+            margin-bottom: 0;
+        }
+
+        .product-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .product-filters button {
+            padding: 8px 18px;
+            border-radius: 100px;
+            border: 1px solid rgba(7, 29, 73, 0.12);
+            background: var(--white);
+            font-family: var(--font);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .product-filters button:hover,
+        .product-filters button.active {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(7, 29, 73, 0.04);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(212, 175, 55, 0.20);
+        }
+
+        .product-card .card-img {
+            height: 200px;
+            background: var(--bg-light);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-card .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .card-img img {
+            transform: scale(1.04);
+        }
+
+        .product-card .card-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-card .card-body {
+            padding: 22px 24px 24px;
+        }
+
+        .product-card .card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .product-card .card-body .category {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .product-card .card-body .counts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 12px;
+        }
+
+        .product-card .card-body .counts span {
+            background: var(--bg-light);
+            padding: 2px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .product-card .card-body .btn {
+            width: 100%;
+            justify-content: center;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== Stats Section ===== */
+        .stats-section {
+            background: var(--navy);
+            padding: 64px 0;
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stats-grid .stat-item .number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: -1px;
+        }
+
+        .stats-grid .stat-item .label {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.70);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* ===== Quote Calculator ===== */
+        .calculator {
+            background: var(--bg-light);
+        }
+
+        .calc-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 40px;
+            align-items: start;
+        }
+
+        .calc-form {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .calc-form .form-group {
+            margin-bottom: 18px;
+        }
+
+        .calc-form label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .calc-form select,
+        .calc-form input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(7, 29, 73, 0.10);
+            border-radius: 10px;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            background: var(--white);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .calc-form select:focus,
+        .calc-form input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-glow);
+        }
+
+        .calc-result {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--gold);
+        }
+
+        .calc-result .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(7, 29, 73, 0.06);
+            font-size: 0.95rem;
+        }
+
+        .calc-result .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .calc-result .result-row .label {
+            color: var(--text-muted);
+        }
+
+        .calc-result .result-row .value {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .calc-result .result-row .value.gold {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .calc-result .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        /* ===== Market Dashboard ===== */
+        .market {
+            background: var(--white);
+            border-top: 1px solid rgba(7, 29, 73, 0.04);
+        }
+
+        .market-dashboard {
+            margin-top: 32px;
+        }
+
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .market-item {
+            background: var(--bg-light);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .market-item:hover {
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .market-item .market-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .market-item .market-source {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+            margin-top: 2px;
+            display: block;
+        }
+
+        .market-item .market-source a {
+            color: var(--text-muted);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .market-item .market-source a:hover {
+            color: var(--gold);
+        }
+
+        .market-item .market-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-top: 4px;
+        }
+
+        .market-item .market-change {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .market-item .market-change.up {
+            color: #22C55E;
+        }
+        .market-item .market-change.down {
+            color: #EF4444;
+        }
+
+        .market-item .market-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .market-timestamp {
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(7, 29, 73, 0.06);
+        }
+
+        .market-timestamp i {
+            color: var(--gold);
+            margin-right: 6px;
+        }
+
+        .market-timestamp .refresh-btn {
+            background: none;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-left: 12px;
+        }
+
+        .market-timestamp .refresh-btn:hover {
+            color: var(--gold-light);
+        }
+
+        /* ===== Certificates ===== */
+        .certificates {
+            background: var(--white);
+        }
+
+        .cert-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px 40px;
+            margin-top: 32px;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: var(--bg-light);
+            transition: var(--transition);
+        }
+
+        .cert-item:hover {
+            background: var(--navy);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .cert-item i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        /* ===== Blog ===== */
+        .blog {
+            background: var(--bg-light);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(7, 29, 73, 0.04);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .blog-card .blog-img {
+            height: 180px;
+            background: var(--navy);
+            overflow: hidden;
+        }
+
+        .blog-card .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover .blog-img img {
+            transform: scale(1.04);
+        }
+
+        .blog-card .blog-body {
+            padding: 20px 24px 24px;
+        }
+
+        .blog-card .blog-body .tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .blog-card .blog-body h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 6px 0 8px;
+        }
+
+        .blog-card .blog-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .blog-card .blog-body .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            transition: var(--transition);
+        }
+
+        .blog-card .blog-body .read-more:hover {
+            gap: 12px;
+        }
+
+        /* ===== Contact ===== */
+        .contact-section {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .contact-section .section-title {
+            color: var(--white);
+        }
+        .contact-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.70);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 40px;
+        }
+
+        .contact-info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-info-grid .info-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-info-grid .info-item i {
+            font-size: 1.3rem;
+            color: var(--gold);
+            width: 28px;
+            margin-top: 2px;
+        }
+
+        .contact-info-grid .info-item .label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.50);
+        }
+
+        .contact-info-grid .info-item .value {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .contact-form-modern {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 32px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(4px);
+        }
+
+        .contact-form-modern .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .contact-form-modern .form-group {
+            margin-bottom: 16px;
+        }
+
+        .contact-form-modern label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.70);
+            margin-bottom: 4px;
+        }
+
+        .contact-form-modern input,
+        .contact-form-modern select,
+        .contact-form-modern textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(255, 255, 255, 0.06);
+            font-family: var(--font);
+            font-size: 0.95rem;
+            color: var(--white);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .contact-form-modern input::placeholder,
+        .contact-form-modern textarea::placeholder {
+            color: rgba(255, 255, 255, 0.30);
+        }
+
+        .contact-form-modern input:focus,
+        .contact-form-modern select:focus,
+        .contact-form-modern textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-glow);
+        }
+
+        .contact-form-modern select option {
+            color: var(--navy);
+        }
+
+        .contact-form-modern textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contact-form-modern .btn {
+            width: 100%;
+            justify-content: center;
+            padding: 16px;
+            font-size: 1rem;
+        }
+
+        /* ===== Map ===== */
+        .map-section {
+            background: var(--white);
+            padding: 0 0 80px;
+        }
+
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 360px;
+            background: var(--bg-light);
+            border: 1px solid rgba(7, 29, 73, 0.06);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: #060F2A;
+            color: rgba(255, 255, 255, 0.70);
+            padding: 64px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-brand .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .footer-brand .logo .gold {
+            color: var(--gold);
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-width: 320px;
+        }
+
+        .footer-brand .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .footer-brand .socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.60);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-brand .socials a:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-col ul a {
+            font-size: 0.9rem;
+            transition: var(--transition);
+            color: rgba(255, 255, 255, 0.60);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--gold);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            padding: 24px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ===== Floating WhatsApp ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .whatsapp-float .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: var(--white);
+            padding: 14px 22px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.35);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: var(--font);
+        }
+
+        .whatsapp-float .whatsapp-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 40px rgba(37, 211, 102, 0.45);
+        }
+
+        .whatsapp-float .whatsapp-btn i {
+            font-size: 1.4rem;
+        }
+
+        .whatsapp-float .call-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--navy);
+            color: var(--white);
+            padding: 12px 20px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: var(--font);
+        }
+
+        .whatsapp-float .call-btn:hover {
+            transform: scale(1.04);
+            background: var(--navy-light);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .calc-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--navy);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 20px;
+                transition: var(--transition);
+                box-shadow: -8px 0 40px rgba(0, 0, 0, 0.20);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.05rem;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+            .hero-stats .stat-number {
+                font-size: 1.6rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            .stats-grid .stat-item .number {
+                font-size: 2rem;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .contact-form-modern .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .whatsapp-float .whatsapp-btn span {
+                display: none;
+            }
+            .whatsapp-float .whatsapp-btn {
+                padding: 14px 16px;
+            }
+            .whatsapp-float .call-btn span {
+                display: none;
+            }
+            .whatsapp-float .call-btn {
+                padding: 12px 14px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-logos {
+                gap: 20px;
+            }
+            .trust-logos span {
+                font-size: 0.9rem;
+            }
+
+            .hero-buttons .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            .market-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .market-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .cert-grid {
+                gap: 12px;
+            }
+            .cert-item {
+                font-size: 0.8rem;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-industry"></i>
+                Balaji<span class="gold">Traders</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#products">Products</a></li>
+                <li><a href="#calculator">Quote</a></li>
+                <li><a href="#market">Market</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="btn-nav">Get Quote</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="900">
+                <span class="hero-tag"><i class="fas fa-medal"></i> India's Trusted Textile Partner</span>
+                <h1>
+                    Premium Yarn &bull; Fiber &bull; Fabrics
+                </h1>
+                <p>
+                    Supplying spinning mills, knitting units, exporters and manufacturers across India
+                    with consistent quality and reliable delivery.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-file-invoice"></i> Get Quote
+                    </a>
+                    <a href="tel:+919810514651" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Call Now
+                    </a>
+                    <a href="https://wa.me/919810514651" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number"><span class="gold">10+ Tons</span></span>
+                        <span class="stat-label">Daily Dispatch</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number"><span class="gold">All States</span></span>
+                        <span class="stat-label">Across India</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number"><span class="gold">50K</span>+</span>
+                        <span class="stat-label">Tons Delivered</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number"><span class="gold" style="font-size:2rem;">✓</span></span>
+                        <span class="stat-label">Reliable Supply</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRUST BAR ===== -->
+    <section class="trust-bar" data-aos="fade-up">
+        <div class="container">
+            <span class="trust-label"><i class="fas fa-check-circle" style="color:var(--gold);"></i> Trusted by</span>
+            <div class="trust-logos">
+                <span>Kanchan Textiles</span>
+                <span>ST Cottex Exports Pvt. Ltd.</span>
+                <span>Nahar Spinning Mills</span>
+                <span class="brand-icon"><i class="fas fa-building"></i></span>
+                <span class="brand-icon"><i class="fas fa-industry"></i></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section class="products section-padding" id="products">
+        <div class="container">
+            <div class="products-header" data-aos="fade-up">
+                <div>
+                    <span class="section-label"><i class="fas fa-box"></i> Our Catalogue</span>
+                    <h2 class="section-title">Premium <span class="gold">Textile Products</span></h2>
+                </div>
+                <div class="product-filters">
+                    <button class="active" data-filter="all">All</button>
+                    <button data-filter="cotton">Cotton</button>
+                    <button data-filter="pc">PC</button>
+                    <button data-filter="pv">PV</button>
+                    <button data-filter="viscose">Viscose</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Card 1 -->
+                <div class="product-card" data-category="cotton" data-aos="fade-up" data-aos-delay="50">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80" alt="Cotton Yarn" loading="lazy" />
+                        <span class="card-badge">Best Seller</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>100% Cotton Yarn</h3>
+                        <div class="category">Combed &bull; Carded &bull; Compact</div>
+                        <div class="counts">
+                            <span>20s</span><span>24s</span><span>30s</span><span>40s</span><span>60s</span>
+                        </div>
+                        <a href="#contact" class="btn btn-primary" style="font-size:0.85rem;">
+                            Get Quote <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="product-card" data-category="pc" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80&random=1" alt="PC Yarn" loading="lazy" />
+                    </div>
+                    <div class="card-body">
+                        <h3>Poly Cotton (PC)</h3>
+                        <div class="category">Ring Spun &bull; Open End</div>
+                        <div class="counts">
+                            <span>24 PC</span><span>30 PC</span><span>40 PC</span>
+                        </div>
+                        <a href="#contact" class="btn btn-primary" style="font-size:0.85rem;">
+                            Get Quote <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="product-card" data-category="pv" data-aos="fade-up" data-aos-delay="150">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80&random=2" alt="PV Yarn" loading="lazy" />
+                    </div>
+                    <div class="card-body">
+                        <h3>Poly Viscose (PV)</h3>
+                        <div class="category">Ring &bull; Compact</div>
+                        <div class="counts">
+                            <span>30 PV</span><span>40 PV</span>
+                        </div>
+                        <a href="#contact" class="btn btn-primary" style="font-size:0.85rem;">
+                            Get Quote <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="product-card" data-category="viscose" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80&random=3" alt="Viscose" loading="lazy" />
+                    </div>
+                    <div class="card-body">
+                        <h3>Viscose Yarn</h3>
+                        <div class="category">Ring &bull; Compact</div>
+                        <div class="counts">
+                            <span>30s</span><span>40s</span>
+                        </div>
+                        <a href="#contact" class="btn btn-primary" style="font-size:0.85rem;">
+                            Get Quote <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS COUNTER ===== -->
+    <section class="stats-section" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
+                    <div class="number" data-count="10">0</div>
+                    <div class="label">Tons Daily Dispatch</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="number" data-count="28">0</div>
+                    <div class="label">States Served</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="number" data-count="50000">0</div>
+                    <div class="label">Tons Delivered</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="number" data-count="100">0</div>
+                    <div class="label">% Reliable Supply</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUOTE CALCULATOR ===== -->
+    <section class="calculator section-padding" id="calculator">
+        <div class="container">
+            <div data-aos="fade-up" class="text-center">
+                <span class="section-label"><i class="fas fa-calculator"></i> Instant Estimate</span>
+                <h2 class="section-title">Quote <span class="gold">Calculator</span></h2>
+                <p class="section-subtitle mx-auto">Enter your requirements for a quick approximate price.</p>
+            </div>
+
+            <div class="calc-wrapper">
+                <div class="calc-form" data-aos="fade-right">
+                    <div class="form-group">
+                        <label>Yarn Type</label>
+                        <select id="calcYarn">
+                            <option value="24 PC">24 PC</option>
+                            <option value="30 PC">30 PC</option>
+                            <option value="40 PC">40 PC</option>
+                            <option value="100% Cotton 30s">100% Cotton 30s</option>
+                            <option value="100% Cotton 40s">100% Cotton 40s</option>
+                            <option value="PV 30">PV 30</option>
+                            <option value="Viscose 30s">Viscose 30s</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity (kg)</label>
+                        <input type="number" id="calcQty" value="5000" min="100" step="100" />
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery City</label>
+                        <select id="calcCity">
+                            <option value="Delhi">Delhi</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Ahmedabad">Ahmedabad</option>
+                            <option value="Ludhiana">Ludhiana</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Kolkata">Kolkata</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>GST Number</label>
+                        <input type="text" id="calcGst" placeholder="22AAAAA0000A1Z5" />
+                    </div>
+                    <button class="btn btn-primary" id="calcBtn" style="width:100%;justify-content:center;">
+                        <i class="fas fa-sync-alt"></i> Estimate Price
+                    </button>
+                </div>
+
+                <div class="calc-result" data-aos="fade-left">
+                    <h4 style="color:var(--navy); margin-bottom:16px; font-size:1.1rem;">Estimated Quote</h4>
+                    <div class="result-row">
+                        <span class="label">Product</span>
+                        <span class="value" id="resultProduct">24 PC</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Quantity</span>
+                        <span class="value" id="resultQty">5,000 kg</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Base Price</span>
+                        <span class="value" id="resultBase">₹ 1,75,000</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Freight</span>
+                        <span class="value" id="resultFreight">₹ 12,500</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">GST (5%)</span>
+                        <span class="value" id="resultGst">₹ 9,375</span>
+                    </div>
+                    <div class="result-row" style="border-bottom:2px solid var(--gold); padding-bottom:14px;">
+                        <span class="label" style="font-weight:700; color:var(--navy);">Total Estimate</span>
+                        <span class="value gold" id="resultTotal">₹ 1,96,875</span>
+                    </div>
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-file-invoice"></i> Request Official Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MARKET DASHBOARD ===== -->
+    <section class="market section-padding" id="market">
+        <div class="container">
+            <div data-aos="fade-up" class="text-center">
+                <span class="section-label"><i class="fas fa-chart-line"></i> Market Intelligence</span>
+                <h2 class="section-title">Live Textile <span class="gold">Market Dashboard</span></h2>
+                <p class="section-subtitle mx-auto">Real-time commodity prices &amp; indices sourced from official exchanges.</p>
+            </div>
+
+            <div class="market-dashboard">
+                <div class="market-grid" id="marketGrid">
+                    <!-- MCX Cotton -->
+                    <div class="market-item" data-aos="fade-up" data-aos-delay="0">
+                        <div class="market-label">MCX Cotton</div>
+                        <span class="market-source"><a href="https://www.mcxindia.com" target="_blank">MCX India</a></span>
+                        <div class="market-value" id="mcotton-price">₹ 56,200</div>
+                        <div class="market-change up" id="mcotton-change"><i class="fas fa-arrow-up"></i> +1.2%</div>
+                    </div>
+
+                    <!-- CAI -->
+                    <div class="market-item" data-aos="fade-up" data-aos-delay="80">
+                        <div class="market-label">Cotton Association of India</div>
+                        <span class="market-source"><a href="https://www.caionline.in" target="_blank">CAI Online</a></span>
+                        <div class="market-value" id="cai-value">355 lakh bales</div>
+                        <div class="market-sub">Est. Crop 2025–26</div>
+                    </div>
+
+                    <!-- Cotlook A Index -->
+                    <div class="market-item" data-aos="fade-up" data-aos-delay="160">
+                        <div class="market-label">Cotlook A Index</div>
+                        <span class="market-source"><a href="https://www.cotlook.com" target="_blank">Cotlook</a></span>
+                        <div class="market-value" id="cotlook-price">81.50¢</div>
+                        <div class="market-change up" id="cotlook-change"><i class="fas fa-arrow-up"></i> +0.8%</div>
+                    </div>
+
+                    <!-- Brent Crude Oil -->
+                    <div class="market-item" data-aos="fade-up" data-aos-delay="240">
+                        <div class="market-label">Brent Crude Oil</div>
+                        <span class="market-source"><a href="https://www.tradingview.com/symbols/TVC-UKOIL/" target="_blank">ICE Futures</a></span>
+                        <div class="market-value" id="brent-price">$82.50</div>
+                        <div class="market-change up" id="brent-change"><i class="fas fa-arrow-up"></i> +0.6%</div>
+                    </div>
+
+                    <!-- Polyester Feedstock -->
+                    <div class="market-item" data-aos="fade-up" data-aos-delay="320">
+                        <div class="market-label">Polyester Feedstock</div>
+                        <span class="market-source">Industry Benchmark</span>
+                        <div class="market-value" id="poly-price">₹ 92.50</div>
+                        <div class="market-change down" id="poly-change"><i class="fas fa-arrow-down"></i> -0.4%</div>
+                        <div class="market-sub">per kg</div>
+                    </div>
+                </div>
+
+                <div class="market-timestamp">
+                    <i class="fas fa-clock"></i> Last Updated: <span id="marketTime">--:--</span>
+                    <button class="refresh-btn" id="refreshMarket"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CERTIFICATES ===== -->
+    <section class="certificates section-padding">
+        <div class="container">
+            <div data-aos="fade-up" class="text-center">
+                <span class="section-label"><i class="fas fa-award"></i> Certifications</span>
+                <h2 class="section-title">Accredited &amp; <span class="gold">Certified</span></h2>
+            </div>
+            <div class="cert-grid">
+                <span class="cert-item" data-aos="zoom-in" data-aos-delay="0"><i class="fas fa-check-circle"></i> GST Registered</span>
+                <span class="cert-item" data-aos="zoom-in" data-aos-delay="60"><i class="fas fa-check-circle"></i> MSME</span>
+                <span class="cert-item" data-aos="zoom-in" data-aos-delay="120"><i class="fas fa-check-circle"></i> ISO 9001</span>
+                <span class="cert-item" data-aos="zoom-in" data-aos-delay="180"><i class="fas fa-check-circle"></i> OEKO-TEX</span>
+                <span class="cert-item" data-aos="zoom-in" data-aos-delay="240"><i class="fas fa-check-circle"></i> BCI</span>
+                <span class="cert-item" data-aos="zoom-in" data-aos-delay="300"><i class="fas fa-check-circle"></i> GOTS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG ===== -->
+    <section class="blog section-padding" id="blog">
+        <div class="container">
+            <div data-aos="fade-up" class="text-center">
+                <span class="section-label"><i class="fas fa-pen-fancy"></i> Insights</span>
+                <h2 class="section-title">Textile <span class="gold">Knowledge Hub</span></h2>
+                <p class="section-subtitle mx-auto">Expert articles and market intelligence.</p>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80&random=20" alt="Blog" loading="lazy" />
+                    </div>
+                    <div class="blog-body">
+                        <span class="tag">Education</span>
+                        <h4>Compact vs Combed Yarn</h4>
+                        <p>Understanding the key differences and applications in modern textile manufacturing.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80&random=21" alt="Blog" loading="lazy" />
+                    </div>
+                    <div class="blog-body">
+                        <span class="tag">Market</span>
+                        <h4>Cotton Price Outlook 2025</h4>
+                        <p>Global supply trends and price forecasts for the upcoming textile season.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80&random=22" alt="Blog" loading="lazy" />
+                    </div>
+                    <div class="blog-body">
+                        <span class="tag">Guide</span>
+                        <h4>GST for Textile Traders</h4>
+                        <p>Complete guide to GST compliance, rates, and input tax credit for yarn and fabric.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container">
+            <div data-aos="fade-up" class="text-center">
+                <span class="section-label"><i class="fas fa-envelope"></i> Get in Touch</span>
+                <h2 class="section-title">Let's <span class="gold">Connect</span></h2>
+                <p class="section-subtitle mx-auto" style="color:rgba(255,255,255,0.70);">
+                    Send us your requirements and our team will respond within 24 hours.
+                </p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info-grid" data-aos="fade-right">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <div class="label">Address</div>
+                            <div class="value">Ghaziabad, Uttar Pradesh, India</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <div class="label">Phone</div>
+                            <div class="value">+91-9810514651</div>
+                            <div style="font-size:0.85rem; color:rgba(255,255,255,0.50);">9 AM – 6 PM (IST)</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <div class="label">Email</div>
+                            <div class="value">chetanchoudhary240180@gmail.com</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <div class="label">Business Hours</div>
+                            <div class="value">Mon–Sat: 9 AM – 6 PM</div>
+                            <div style="font-size:0.85rem; color:rgba(255,255,255,0.50);">Sunday: Closed</div>
+                        </div>
+                    </div>
+                    <div class="info-item" style="margin-top:8px;">
+                        <i class="fas fa-share-alt"></i>
+                        <div>
+                            <div class="label">Connect</div>
+                            <div style="display:flex; gap:12px; margin-top:6px;">
+                                <a href="#" style="color:rgba(255,255,255,0.60); transition:var(--transition);" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" style="color:rgba(255,255,255,0.60); transition:var(--transition);" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" style="color:rgba(255,255,255,0.60); transition:var(--transition);" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form-modern" id="contactForm" data-aos="fade-left">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="cfName" placeholder="Your full name" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" id="cfCompany" placeholder="Your company name" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="cfEmail" placeholder="you@company.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" id="cfPhone" placeholder="+91-XXXXXXXXXX" required />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Yarn Type</label>
+                            <select id="cfYarn">
+                                <option value="">Select yarn type</option>
+                                <option>100% Cotton</option>
+                                <option>Poly Cotton (PC)</option>
+                                <option>Poly Viscose (PV)</option>
+                                <option>Viscose</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Count</label>
+                            <select id="cfCount">
+                                <option value="">Select count</option>
+                                <option>20s</option><option>24s</option><option>30s</option>
+                                <option>40s</option><option>60s</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantity (kg)</label>
+                            <input type="number" id="cfQty" placeholder="e.g. 5000" />
+                        </div>
+                        <div class="form-group">
+                            <label>Required Date</label>
+                            <input type="date" id="cfDate" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>GST Number</label>
+                        <input type="text" id="cfGst" placeholder="22AAAAA0000A1Z5" />
+                    </div>
+                    <div class="form-group">
+                        <label>Requirement Details</label>
+                        <textarea id="cfMessage" placeholder="Tell us about your specific requirements…" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Enquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAP ===== -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container" data-aos="fade-up">
+                <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224181.01693037203!2d77.3008465235564!3d28.64151385987133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x37205b4fc9c0c4b0!2sGhaziabad%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1710000000000"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Balaji Traders location map"
+            ></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fas fa-industry" style="color:var(--gold);"></i>
+                    Balaji<span class="gold">Traders</span>
+                </div>
+                <p>
+                    India's trusted textile trading partner since 1998.
+                    Supplying premium yarn, fiber and fabrics to mills,
+                    exporters and manufacturers across the nation.
+                </p>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Cotton Yarn</a></li>
+                    <li><a href="#">Poly Cotton</a></li>
+                    <li><a href="#">Poly Viscose</a></li>
+                    <li><a href="#">Viscose Yarn</a></li>
+                    <li><a href="#">Fibers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#calculator">Quote Calculator</a></li>
+                    <li><a href="#market">Market Dashboard</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Balaji Traders. All rights reserved. &bull; Made with <i class="fas fa-heart" style="color:var(--gold);"></i> in India
+        </div>
+    </div>
+</footer>
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<div class="whatsapp-float">
+    <a href="https://wa.me/919810514651" target="_blank" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Need Yarn? Chat Now</span>
+    </a>
+    <a href="tel:+919810514651" class="call-btn" aria-label="Call us">
+        <i class="fas fa-phone"></i>
+        <span>Call</span>
+    </a>
+</div>
+
+<!-- ===== AOS ===== -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js">
+</script>
+
+<!-- ===== MAIN JS ===== -->
+<script>
+    // ---- AOS ----
+    AOS.init({
+        duration: 700,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 60,
+    });
+
+    // ---- Navbar scroll ----
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+        const current = window.scrollY;
+        if (current > 60) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+        lastScroll = current;
+    });
+
+    // ---- Mobile nav toggle ----
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // ---- Counter animation (Intersection Observer) ----
+    const counters = document.querySelectorAll('.stats-grid .number');
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-count'), 10);
+                let current = 0;
+                const increment = Math.ceil(target / 60);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        el.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = current.toLocaleString();
+                    }
+                }, 25);
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.4 });
+
+    counters.forEach(c => counterObserver.observe(c));
+
+    // ---- Product filters ----
+    const filterButtons = document.querySelectorAll('.product-filters button');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.getAttribute('data-filter');
+            productCards.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // ---- Quote Calculator ----
+    const calcBtn = document.getElementById('calcBtn');
+
+    calcBtn.addEventListener('click', () => {
+        const yarn = document.getElementById('calcYarn').value;
+        const qty = parseInt(document.getElementById('calcQty').value, 10) || 5000;
+        const city = document.getElementById('calcCity').value;
+        const gst = document.getElementById('calcGst').value || 'Not provided';
+
+        let basePerKg = 0;
+        if (yarn.includes('PC')) basePerKg = 35;
+        else if (yarn.includes('Cotton')) basePerKg = 38;
+        else if (yarn.includes('PV')) basePerKg = 40;
+        else if (yarn.includes('Viscose')) basePerKg = 45;
+        else basePerKg = 35;
+
+        const baseTotal = basePerKg * qty;
+        const freight = Math.round(baseTotal * 0.05 / 100) * 100 || 0;
+        const gstAmount = Math.round((baseTotal + freight) * 0.05 / 100) * 100;
+        const total = baseTotal + freight + gstAmount;
+
+        document.getElementById('resultProduct').textContent = yarn;
+        document.getElementById('resultQty').textContent = qty.toLocaleString() + ' kg';
+        document.getElementById('resultBase').textContent = '₹ ' + baseTotal.toLocaleString();
+        document.getElementById('resultFreight').textContent = '₹ ' + freight.toLocaleString();
+        document.getElementById('resultGst').textContent = '₹ ' + gstAmount.toLocaleString();
+        document.getElementById('resultTotal').textContent = '₹ ' + total.toLocaleString();
+    });
+
+    calcBtn.click();
+
+    // ---- Contact form ----
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('cfName').value.trim();
+        const email = document.getElementById('cfEmail').value.trim();
+        const phone = document.getElementById('cfPhone').value.trim();
+
+        if (!name || !email || !phone) {
+            alert('Please fill in all required fields (Name, Email, Phone).');
+            return;
+        }
+
+        const yarn = document.getElementById('cfYarn').value || 'Not specified';
+        const count = document.getElementById('cfCount').value || 'Not specified';
+        const qty = document.getElementById('cfQty').value || 'Not specified';
+        const date = document.getElementById('cfDate').value || 'Not specified';
+        const gst = document.getElementById('cfGst').value || 'Not provided';
+        const msg = document.getElementById('cfMessage').value || 'No additional details.';
+
+        const fullMsg =
+            `📋 New Enquiry from BalajiTraders.com\n\n` +
+            `👤 Name: ${name}\n` +
+            `🏢 Company: ${document.getElementById('cfCompany').value || 'Not provided'}\n` +
+            `📧 Email: ${email}\n` +
+            `📞 Phone: ${phone}\n` +
+            `🧵 Yarn: ${yarn}\n` +
+            `🔢 Count: ${count}\n` +
+            `⚖️ Quantity: ${qty} kg\n` +
+            `📅 Required Date: ${date}\n` +
+            `📄 GST: ${gst}\n` +
+            `📝 Details: ${msg}`;
+
+        const waUrl = 'https://wa.me/919810514651?text=' + encodeURIComponent(fullMsg);
+        window.open(waUrl, '_blank');
+
+        alert('✅ Your enquiry has been sent! We will respond within 24 hours.');
+        contactForm.reset();
+    });
+
+    // ---- Smooth scroll ----
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                const offsetTop = target.getBoundingClientRect().top + window.scrollY - 80;
+                window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // ---- Close mobile nav on escape ----
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+            navLinks.classList.remove('open');
+        }
+    });
+
+    // ============================================================
+    //  LIVE MARKET DASHBOARD — simulated data with timestamp
+    // ============================================================
+    const marketData = {
+        mcotton: { price: 56200, change: 1.2, direction: 'up' },
+        cai: { value: '355 lakh bales', sub: 'Est. Crop 2025–26' },
+        cotlook: { price: 81.50, change: 0.8, direction: 'up' },
+        brent: { price: 82.50, change: 0.6, direction: 'up' },
+        poly: { price: 92.50, change: 0.4, direction: 'down' }
+    };
+
+    function formatTime() {
+        const now = new Date();
+        return now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+
+    function updateMarketDisplay() {
+        const d = marketData;
+
+        // MCX Cotton
+        document.getElementById('mcotton-price').textContent = '₹ ' + d.mcotton.price.toLocaleString();
+        const mcChange = document.getElementById('mcotton-change');
+        mcChange.className = 'market-change ' + d.mcotton.direction;
+        mcChange.innerHTML = (d.mcotton.direction === 'up' ? '<i class="fas fa-arrow-up"></i> ' : '<i class="fas fa-arrow-down"></i> ') +
+            (d.mcotton.direction === 'up' ? '+' : '') + d.mcotton.change + '%';
+
+        // CAI
+        document.getElementById('cai-value').textContent = d.cai.value;
+        document.querySelector('#cai-value + .market-sub').textContent = d.cai.sub;
+
+        // Cotlook
+        document.getElementById('cotlook-price').textContent = d.cotlook.price + '¢';
+        const clChange = document.getElementById('cotlook-change');
+        clChange.className = 'market-change ' + d.cotlook.direction;
+        clChange.innerHTML = (d.cotlook.direction === 'up' ? '<i class="fas fa-arrow-up"></i> ' : '<i class="fas fa-arrow-down"></i> ') +
+            (d.cotlook.direction === 'up' ? '+' : '') + d.cotlook.change + '%';
+
+        // Brent
+        document.getElementById('brent-price').textContent = '$' + d.brent.price.toFixed(2);
+        const brChange = document.getElementById('brent-change');
+        brChange.className = 'market-change ' + d.brent.direction;
+        brChange.innerHTML = (d.brent.direction === 'up' ? '<i class="fas fa-arrow-up"></i> ' : '<i class="fas fa-arrow-down"></i> ') +
+            (d.brent.direction === 'up' ? '+' : '') + d.brent.change + '%';
+
+        // Polyester
+        document.getElementById('poly-price').textContent = '₹ ' + d.poly.price.toFixed(2);
+        const poChange = document.getElementById('poly-change');
+        poChange.className = 'market-change ' + d.poly.direction;
+        poChange.innerHTML = (d.poly.direction === 'up' ? '<i class="fas fa-arrow-up"></i> ' : '<i class="fas fa-arrow-down"></i> ') +
+            (d.poly.direction === 'up' ? '+' : '') + d.poly.change + '%';
+
+        // Timestamp
+        document.getElementById('marketTime').textContent = formatTime();
+    }
+
+    // ---- Simulate small random fluctuations ----
+    function jitterMarket() {
+        const d = marketData;
+        // MCX Cotton: ±0.5%
+        d.mcotton.price = Math.round(d.mcotton.price * (1 + (Math.random() - 0.5) * 0.01));
+        d.mcotton.change = +(d.mcotton.change + (Math.random() - 0.5) * 0.3).toFixed(1);
+        if (d.mcotton.change > 0) d.mcotton.direction = 'up';
+        else if (d.mcotton.change < 0) d.mcotton.direction = 'down';
+
+        // Cotlook: ±0.3¢
+        d.cotlook.price = +(d.cotlook.price + (Math.random() - 0.5) * 0.6).toFixed(2);
+        d.cotlook.change = +(d.cotlook.change + (Math.random() - 0.5) * 0.3).toFixed(1);
+        if (d.cotlook.change > 0) d.cotlook.direction = 'up';
+        else if (d.cotlook.change < 0) d.cotlook.direction = 'down';
+
+        // Brent: ±0.3
+        d.brent.price = +(d.brent.price + (Math.random() - 0.5) * 0.6).toFixed(2);
+        d.brent.change = +(d.brent.change + (Math.random() - 0.5) * 0.3).toFixed(1);
+        if (d.brent.change > 0) d.brent.direction = 'up';
+        else if (d.brent.change < 0) d.brent.direction = 'down';
+
+        // Polyester: ±0.2
+        d.poly.price = +(d.poly.price + (Math.random() - 0.5) * 0.4).toFixed(2);
+        d.poly.change = +(d.poly.change + (Math.random() - 0.5) * 0.3).toFixed(1);
+        if (d.poly.change > 0) d.poly.direction = 'up';
+        else if (d.poly.change < 0) d.poly.direction = 'down';
+
+        // CAI stays static (crop estimate)
+        updateMarketDisplay();
+    }
+
+    // ---- Initial render & auto-refresh ----
+    updateMarketDisplay();
+
+    // Refresh every 5 minutes (300,000 ms)
+    const refreshInterval = setInterval(jitterMarket, 300000);
+
+    // ---- Manual refresh button ----
+    document.getElementById('refreshMarket').addEventListener('click', () => {
+        jitterMarket();
+        // Also update the "last updated" time immediately
+        document.getElementById('marketTime').textContent = formatTime();
+    });
+
+    console.log('🚀 Balaji Traders — Premium Textile Trading Platform');
+    console.log('📊 Market Dashboard auto-refreshes every 5 minutes.');
+</script>
+</body>
+</html>
